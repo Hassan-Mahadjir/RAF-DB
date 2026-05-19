@@ -1,0 +1,223 @@
+PS C:\Users\25500560\Downloads\RAF_DATASET_DIR> docker run --rm --gpus all `              
+>>   -v "${PWD}\raf_dataset:/data/raf_dataset:ro" `
+>>   -v "${PWD}\outputs:/app/outputs" `
+>>   raf-cnn
+============================================================
+Device Information
+============================================================
+Using device: cuda
+GPU Name: NVIDIA GeForce RTX 4090
+
+============================================================
+Configuration
+============================================================
+Dataset directory: /data/raf_dataset
+Image size: 100x100
+Batch size: 64
+Epochs: 150
+Learning rate: 0.001
+Weight decay: 0.0001
+Dropout rate: 0.5
+Validation split: 0.15
+Early stopping patience: 20
+Num workers: 0
+Output directory: /app/outputs
+
+Calculating training dataset mean and standard deviation...
+Training Dataset Mean: [0.5752040147781372, 0.4495190382003784, 0.40121638774871826]
+Training Dataset Std:  [0.26520854234695435, 0.24221625924110413, 0.24065306782722473]
+
+============================================================
+Dataset Information
+============================================================
+Class mapping:
+{'1': 0, '2': 1, '3': 2, '4': 3, '5': 4, '6': 5, '7': 6}
+Total training images before validation split: 12271
+Total test images: 3068
+Training samples: 10431
+Validation samples: 1840
+Testing samples: 3068
+
+============================================================
+Model Architecture
+============================================================
+RAFCNNFast(
+  (features): Sequential(
+    (0): Conv2d(3, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): ReLU(inplace=True)
+    (3): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (4): Conv2d(64, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (5): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (6): ReLU(inplace=True)
+    (7): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (8): Conv2d(96, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (9): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (10): ReLU(inplace=True)
+    (11): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (12): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (13): ReLU(inplace=True)
+    (14): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (15): Conv2d(128, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (16): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (17): ReLU(inplace=True)
+    (18): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (19): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (20): ReLU(inplace=True)
+    (21): AdaptiveAvgPool2d(output_size=(1, 1))
+  )
+  (classifier): Sequential(
+    (0): Flatten(start_dim=1, end_dim=-1)
+    (1): Linear(in_features=256, out_features=512, bias=True)
+    (2): ReLU(inplace=True)
+    (3): Dropout(p=0.5, inplace=False)
+    (4): Linear(in_features=512, out_features=128, bias=True)
+    (5): ReLU(inplace=True)
+    (6): Dropout(p=0.5, inplace=False)
+    (7): Linear(in_features=128, out_features=7, bias=True)
+  )
+)
+
+============================================================
+Model Parameters
+============================================================
+Total parameters: 1,400,743
+Trainable parameters: 1,400,743
+
+============================================================
+Training Started
+============================================================
+Epoch [001/150] Train Loss: 1.6412 | Train Acc: 38.75% | Val Loss: 1.6453 | Val Acc: 38.64% | LR: 0.001000 | Epoch Time: 40.10s
+Best model saved at epoch 1
+Epoch [002/150] Train Loss: 1.6037 | Train Acc: 39.82% | Val Loss: 1.5866 | Val Acc: 39.29% | LR: 0.001000 | Epoch Time: 35.50s
+Best model saved at epoch 2
+Epoch [003/150] Train Loss: 1.5944 | Train Acc: 39.73% | Val Loss: 1.6164 | Val Acc: 38.04% | LR: 0.001000 | Epoch Time: 36.54s
+Epoch [004/150] Train Loss: 1.5679 | Train Acc: 40.77% | Val Loss: 1.5225 | Val Acc: 40.82% | LR: 0.001000 | Epoch Time: 39.54s
+Best model saved at epoch 4
+Epoch [005/150] Train Loss: 1.4844 | Train Acc: 44.00% | Val Loss: 1.4391 | Val Acc: 49.18% | LR: 0.001000 | Epoch Time: 38.62s
+Best model saved at epoch 5
+Epoch [006/150] Train Loss: 1.3992 | Train Acc: 48.10% | Val Loss: 1.3420 | Val Acc: 51.96% | LR: 0.001000 | Epoch Time: 34.52s
+Best model saved at epoch 6
+Epoch [007/150] Train Loss: 1.3417 | Train Acc: 50.23% | Val Loss: 1.3113 | Val Acc: 51.79% | LR: 0.001000 | Epoch Time: 35.62s
+Best model saved at epoch 7
+Epoch [008/150] Train Loss: 1.2866 | Train Acc: 52.53% | Val Loss: 1.3371 | Val Acc: 50.98% | LR: 0.001000 | Epoch Time: 43.93s
+Epoch [009/150] Train Loss: 1.2361 | Train Acc: 54.38% | Val Loss: 1.2327 | Val Acc: 54.57% | LR: 0.001000 | Epoch Time: 40.71s
+Best model saved at epoch 9
+Epoch [010/150] Train Loss: 1.2028 | Train Acc: 55.20% | Val Loss: 1.2914 | Val Acc: 52.39% | LR: 0.001000 | Epoch Time: 40.12s
+Epoch [011/150] Train Loss: 1.1676 | Train Acc: 57.04% | Val Loss: 1.0920 | Val Acc: 58.04% | LR: 0.001000 | Epoch Time: 36.44s
+Best model saved at epoch 11
+Epoch [012/150] Train Loss: 1.1246 | Train Acc: 59.14% | Val Loss: 1.0842 | Val Acc: 60.22% | LR: 0.001000 | Epoch Time: 35.76s
+Best model saved at epoch 12
+Epoch [013/150] Train Loss: 1.0610 | Train Acc: 62.06% | Val Loss: 1.0490 | Val Acc: 60.87% | LR: 0.001000 | Epoch Time: 37.65s
+Best model saved at epoch 13
+Epoch [014/150] Train Loss: 1.0220 | Train Acc: 64.06% | Val Loss: 0.9942 | Val Acc: 64.46% | LR: 0.001000 | Epoch Time: 40.94s
+Best model saved at epoch 14
+Epoch [015/150] Train Loss: 0.9808 | Train Acc: 65.05% | Val Loss: 0.9594 | Val Acc: 66.90% | LR: 0.001000 | Epoch Time: 41.36s
+Best model saved at epoch 15
+Epoch [016/150] Train Loss: 0.9246 | Train Acc: 67.55% | Val Loss: 1.1406 | Val Acc: 58.86% | LR: 0.001000 | Epoch Time: 42.01s
+Epoch [017/150] Train Loss: 0.8869 | Train Acc: 68.76% | Val Loss: 0.8862 | Val Acc: 68.32% | LR: 0.001000 | Epoch Time: 33.30s
+Best model saved at epoch 17
+Epoch [018/150] Train Loss: 0.8605 | Train Acc: 70.08% | Val Loss: 0.8510 | Val Acc: 69.02% | LR: 0.001000 | Epoch Time: 36.00s
+Best model saved at epoch 18
+Epoch [019/150] Train Loss: 0.8298 | Train Acc: 71.38% | Val Loss: 0.8488 | Val Acc: 70.43% | LR: 0.001000 | Epoch Time: 36.81s
+Best model saved at epoch 19
+Epoch [020/150] Train Loss: 0.8055 | Train Acc: 72.22% | Val Loss: 0.8280 | Val Acc: 70.71% | LR: 0.001000 | Epoch Time: 36.08s
+Best model saved at epoch 20
+Epoch [021/150] Train Loss: 0.7756 | Train Acc: 73.20% | Val Loss: 0.9014 | Val Acc: 67.50% | LR: 0.001000 | Epoch Time: 40.22s
+Epoch [022/150] Train Loss: 0.7496 | Train Acc: 73.95% | Val Loss: 0.8531 | Val Acc: 69.73% | LR: 0.001000 | Epoch Time: 37.92s
+Epoch [023/150] Train Loss: 0.7417 | Train Acc: 74.95% | Val Loss: 0.9571 | Val Acc: 66.25% | LR: 0.001000 | Epoch Time: 40.82s
+Epoch [024/150] Train Loss: 0.7177 | Train Acc: 75.59% | Val Loss: 0.7461 | Val Acc: 74.13% | LR: 0.001000 | Epoch Time: 37.42s
+Best model saved at epoch 24
+Epoch [025/150] Train Loss: 0.7030 | Train Acc: 75.81% | Val Loss: 0.7450 | Val Acc: 73.48% | LR: 0.001000 | Epoch Time: 35.85s
+Best model saved at epoch 25
+Epoch [026/150] Train Loss: 0.6881 | Train Acc: 76.81% | Val Loss: 0.8794 | Val Acc: 69.35% | LR: 0.001000 | Epoch Time: 36.76s
+Epoch [027/150] Train Loss: 0.6659 | Train Acc: 77.12% | Val Loss: 0.7450 | Val Acc: 74.57% | LR: 0.001000 | Epoch Time: 44.49s
+Epoch [028/150] Train Loss: 0.6543 | Train Acc: 78.08% | Val Loss: 0.6805 | Val Acc: 75.65% | LR: 0.001000 | Epoch Time: 45.37s
+Best model saved at epoch 28
+Epoch [029/150] Train Loss: 0.6422 | Train Acc: 77.71% | Val Loss: 0.7651 | Val Acc: 73.48% | LR: 0.001000 | Epoch Time: 46.84s
+Epoch [030/150] Train Loss: 0.6385 | Train Acc: 78.16% | Val Loss: 0.7902 | Val Acc: 72.45% | LR: 0.001000 | Epoch Time: 47.45s
+Epoch [031/150] Train Loss: 0.6173 | Train Acc: 78.81% | Val Loss: 0.7460 | Val Acc: 74.08% | LR: 0.001000 | Epoch Time: 45.46s
+Epoch [032/150] Train Loss: 0.6056 | Train Acc: 79.42% | Val Loss: 0.8029 | Val Acc: 71.52% | LR: 0.001000 | Epoch Time: 41.20s
+Epoch [033/150] Train Loss: 0.5893 | Train Acc: 80.21% | Val Loss: 0.7057 | Val Acc: 75.16% | LR: 0.001000 | Epoch Time: 34.05s
+Epoch [034/150] Train Loss: 0.5670 | Train Acc: 80.72% | Val Loss: 1.0529 | Val Acc: 68.48% | LR: 0.000500 | Epoch Time: 42.83s
+Epoch [035/150] Train Loss: 0.5058 | Train Acc: 83.01% | Val Loss: 0.6739 | Val Acc: 76.96% | LR: 0.000500 | Epoch Time: 46.62s
+Best model saved at epoch 35
+Epoch [036/150] Train Loss: 0.4786 | Train Acc: 83.97% | Val Loss: 0.7265 | Val Acc: 75.11% | LR: 0.000500 | Epoch Time: 47.08s
+Epoch [037/150] Train Loss: 0.4720 | Train Acc: 84.03% | Val Loss: 0.7386 | Val Acc: 75.82% | LR: 0.000500 | Epoch Time: 47.24s
+Epoch [038/150] Train Loss: 0.4622 | Train Acc: 84.44% | Val Loss: 0.8353 | Val Acc: 73.75% | LR: 0.000500 | Epoch Time: 43.48s
+Epoch [039/150] Train Loss: 0.4446 | Train Acc: 85.48% | Val Loss: 0.6495 | Val Acc: 78.04% | LR: 0.000500 | Epoch Time: 38.12s
+Best model saved at epoch 39
+Epoch [040/150] Train Loss: 0.4459 | Train Acc: 84.87% | Val Loss: 0.6578 | Val Acc: 77.88% | LR: 0.000500 | Epoch Time: 39.25s
+Epoch [041/150] Train Loss: 0.4278 | Train Acc: 85.34% | Val Loss: 0.6517 | Val Acc: 78.37% | LR: 0.000500 | Epoch Time: 44.75s
+Epoch [042/150] Train Loss: 0.4171 | Train Acc: 86.26% | Val Loss: 0.7125 | Val Acc: 75.98% | LR: 0.000500 | Epoch Time: 44.46s
+Epoch [043/150] Train Loss: 0.4153 | Train Acc: 86.05% | Val Loss: 0.7502 | Val Acc: 77.01% | LR: 0.000500 | Epoch Time: 44.50s
+Epoch [044/150] Train Loss: 0.4099 | Train Acc: 86.43% | Val Loss: 0.7832 | Val Acc: 75.65% | LR: 0.000500 | Epoch Time: 42.46s
+Epoch [045/150] Train Loss: 0.3986 | Train Acc: 86.81% | Val Loss: 0.7432 | Val Acc: 75.49% | LR: 0.000250 | Epoch Time: 42.81s
+Epoch [046/150] Train Loss: 0.3521 | Train Acc: 88.23% | Val Loss: 0.6377 | Val Acc: 79.84% | LR: 0.000250 | Epoch Time: 41.59s
+Best model saved at epoch 46
+Epoch [047/150] Train Loss: 0.3262 | Train Acc: 89.36% | Val Loss: 0.6517 | Val Acc: 79.35% | LR: 0.000250 | Epoch Time: 41.52s
+Epoch [048/150] Train Loss: 0.3264 | Train Acc: 88.92% | Val Loss: 0.7011 | Val Acc: 78.59% | LR: 0.000250 | Epoch Time: 42.71s
+Epoch [049/150] Train Loss: 0.3088 | Train Acc: 90.03% | Val Loss: 0.6878 | Val Acc: 79.08% | LR: 0.000250 | Epoch Time: 43.11s
+Epoch [050/150] Train Loss: 0.3032 | Train Acc: 89.74% | Val Loss: 0.7601 | Val Acc: 76.41% | LR: 0.000250 | Epoch Time: 42.42s
+Epoch [051/150] Train Loss: 0.2963 | Train Acc: 90.18% | Val Loss: 0.6846 | Val Acc: 79.46% | LR: 0.000250 | Epoch Time: 53.32s
+Epoch [052/150] Train Loss: 0.3009 | Train Acc: 89.80% | Val Loss: 0.7216 | Val Acc: 78.37% | LR: 0.000125 | Epoch Time: 61.04s
+Epoch [053/150] Train Loss: 0.2618 | Train Acc: 91.45% | Val Loss: 0.6887 | Val Acc: 79.08% | LR: 0.000125 | Epoch Time: 50.65s
+Epoch [054/150] Train Loss: 0.2566 | Train Acc: 91.34% | Val Loss: 0.7066 | Val Acc: 79.67% | LR: 0.000125 | Epoch Time: 42.03s
+Epoch [055/150] Train Loss: 0.2463 | Train Acc: 91.79% | Val Loss: 0.7213 | Val Acc: 79.67% | LR: 0.000125 | Epoch Time: 37.10s
+Epoch [056/150] Train Loss: 0.2344 | Train Acc: 92.05% | Val Loss: 0.7326 | Val Acc: 79.84% | LR: 0.000125 | Epoch Time: 44.55s
+Epoch [057/150] Train Loss: 0.2369 | Train Acc: 92.37% | Val Loss: 0.7032 | Val Acc: 79.67% | LR: 0.000125 | Epoch Time: 45.37s
+Epoch [058/150] Train Loss: 0.2355 | Train Acc: 92.33% | Val Loss: 0.7214 | Val Acc: 79.62% | LR: 0.000063 | Epoch Time: 44.17s
+Epoch [059/150] Train Loss: 0.2125 | Train Acc: 93.03% | Val Loss: 0.7506 | Val Acc: 79.46% | LR: 0.000063 | Epoch Time: 39.34s
+Epoch [060/150] Train Loss: 0.2164 | Train Acc: 92.84% | Val Loss: 0.7538 | Val Acc: 79.67% | LR: 0.000063 | Epoch Time: 39.78s
+Epoch [061/150] Train Loss: 0.2088 | Train Acc: 93.35% | Val Loss: 0.7961 | Val Acc: 79.24% | LR: 0.000063 | Epoch Time: 43.36s
+Epoch [062/150] Train Loss: 0.2084 | Train Acc: 93.18% | Val Loss: 0.7556 | Val Acc: 79.62% | LR: 0.000063 | Epoch Time: 43.69s
+Epoch [063/150] Train Loss: 0.2033 | Train Acc: 93.53% | Val Loss: 0.7818 | Val Acc: 78.80% | LR: 0.000063 | Epoch Time: 44.29s
+Epoch [064/150] Train Loss: 0.1962 | Train Acc: 93.33% | Val Loss: 0.8168 | Val Acc: 78.53% | LR: 0.000031 | Epoch Time: 42.36s
+Epoch [065/150] Train Loss: 0.2028 | Train Acc: 93.39% | Val Loss: 0.7741 | Val Acc: 79.35% | LR: 0.000031 | Epoch Time: 35.82s
+Epoch [066/150] Train Loss: 0.1985 | Train Acc: 93.64% | Val Loss: 0.7476 | Val Acc: 80.11% | LR: 0.000031 | Epoch Time: 37.76s
+
+Early stopping triggered at epoch 66
+
+============================================================
+Training Completed
+============================================================
+Training time: 45.61 minutes
+
+============================================================
+Testing Started
+============================================================
+
+============================================================
+Final Test Results
+============================================================
+Test Loss: 0.6078
+Test Accuracy: 80.83%
+
+============================================================
+Classification Report
+============================================================
+              precision    recall  f1-score   support
+
+           1     0.7994    0.7994    0.7994       329
+           2     0.5862    0.4595    0.5152        74
+           3     0.4648    0.4125    0.4371       160
+           4     0.9179    0.9249    0.9214      1185
+           5     0.8046    0.7322    0.7667       478
+           6     0.6101    0.8210    0.7000       162
+           7     0.7775    0.7912    0.7843       680
+
+    accuracy                         0.8083      3068
+   macro avg     0.7086    0.7058    0.7034      3068
+weighted avg     0.8085    0.8083    0.8071      3068
+
+
+============================================================
+Saved Files
+============================================================
+1. Best checkpoint: /app/outputs/best_raf_cnn_100_fast.pth
+2. Final model: /app/outputs/final_raf_cnn_100_fast.pth
+3. Classification report: /app/outputs/classification_report_raf_cnn_100_fast.txt
+4. Confusion matrix: /app/outputs/confusion_matrix_raf_cnn_100_fast.png
+5. Loss curve: /app/outputs/loss_curve_raf_cnn_100_fast.png
+6. Accuracy curve: /app/outputs/accuracy_curve_raf_cnn_100_fast.png
+PS C:\Users\25500560\Downloads\RAF_DATASET_DIR> 
